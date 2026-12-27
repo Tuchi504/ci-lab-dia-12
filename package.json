@@ -1,0 +1,12 @@
+{
+  "name": "ci-lab-dia-12",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Laboratorio del Día 12: Matrices de prueba y caché en Github Actions",
+  "scripts": {
+    "test": "node --test"
+  },
+  "dependencies": {
+    "dayjs": "^1.11.13"
+  }
+}

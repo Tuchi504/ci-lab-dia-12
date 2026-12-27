@@ -1,0 +1,36 @@
+name: CI - Matriz y Caché
+
+on:
+  push:
+    branches: ['main']
+  pull_request:
+    branches: ['main']
+
+jobs:
+  test:
+    name: Tests en Node ${{ matrix.node-version }}
+    runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        node-version: [18, 20, 22]
+
+    steps:
+      - name: Descargar el código del repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: 'npm'
+
+      - name: Verificar versiones instaladas
+        run: node -v && npm -v
+
+      - name: Instalar dependencias de forma reproducible
+        run: npm ci
+
+      - name: Ejecutar suite de pruebas
+        run: npm test
